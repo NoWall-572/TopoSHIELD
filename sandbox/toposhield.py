@@ -98,7 +98,8 @@ class TopoSHIELD:
 
         try:
             X, Z = self.current_graph_data
-            risk_signal = max(0.0, min(1.0, 1.0 - (float(step_score) / 10.0)))
+            # Higher step scores indicate stronger misinformation influence.
+            risk_signal = max(0.0, min(1.0, float(step_score) / 10.0))
             target = torch.full((self.num_agents, 1), risk_signal, device=self.device)
 
             self.model.train()
